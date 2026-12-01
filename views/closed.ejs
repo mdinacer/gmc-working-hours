@@ -1,0 +1,33 @@
+<%- include("partials/head") %>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <span class="brand">Kafila Web</span>
+  </div>
+</header>
+
+<main class="container">
+  <div class="closed-box">
+    <p class="eyebrow">Outside working hours</p>
+    <h1>We are currently closed.</h1>
+    <p class="lead">
+      This site is only accessible during working hours. Server time right now
+      is <strong><%= currentDay %>, <%= currentTime %></strong>.
+    </p>
+
+    <table class="schedule-table" aria-label="Opening hours">
+      <tbody>
+        <tr>
+          <td>Monday &ndash; Friday</td>
+          <td>09:00 &ndash; 17:00</td>
+        </tr>
+        <tr>
+          <td>Saturday &ndash; Sunday</td>
+          <td>Closed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include("partials/footer") %>

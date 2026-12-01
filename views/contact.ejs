@@ -1,0 +1,104 @@
+<%- include("partials/head") %>
+<%- include("partials/navbar") %>
+
+<main class="container">
+  <section>
+    <p class="eyebrow">Reach out</p>
+    <h1>Contact us</h1>
+    <p class="lead">
+      Send a short note about what you are building and we will reply within one
+      business day.
+    </p>
+  </section>
+
+  <section class="contact-layout">
+    <div class="card">
+      <h2>Office details</h2>
+      <ul class="info-list">
+        <li>
+          <span class="info-label">Email</span>
+          hello@kafilaweb.dz
+        </li>
+        <li>
+          <span class="info-label">Phone</span>
+          +213 21 55 01 40
+        </li>
+        <li>
+          <span class="info-label">Address</span>
+          14 Rue Didouche Mourad, Algiers
+        </li>
+        <li>
+          <span class="info-label">Working Hours</span>
+          Monday &ndash; Friday, 09:00 &ndash; 17:00
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Send a message</h2>
+
+      <% if (submitted) { %>
+        <div class="alert alert-success" role="status">
+          Thanks, <strong><%= formData.name %></strong>. Your message has been received and we will get back to you at <%= formData.email %>.
+        </div>
+      <% } %>
+
+      <% if (error) { %>
+        <div class="alert alert-error" role="alert">
+          <%= error %>
+        </div>
+      <% } %>
+
+      <form action="/contact" method="POST">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= submitted ? '' : (formData.name || '') %>"
+            placeholder="Your full name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="<%= submitted ? '' : (formData.email || '') %>"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Service</label>
+          <select id="topic" name="topic">
+            <option value="Company Website" <%= !submitted && formData.topic === 'Company Website' ? 'selected' : '' %>>Company Website</option>
+            <option value="Express Web App" <%= !submitted && formData.topic === 'Express Web App' ? 'selected' : '' %>>Express &amp; Node.js App</option>
+            <option value="API Integration" <%= !submitted && formData.topic === 'API Integration' ? 'selected' : '' %>>API Integration</option>
+            <option value="Maintenance" <%= !submitted && formData.topic === 'Maintenance' ? 'selected' : '' %>>Maintenance &amp; Cleanup</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            placeholder="Tell us a bit about your project and timeline..."
+            required
+          ><%= submitted ? '' : (formData.message || '') %></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/footer") %>
